@@ -2,7 +2,7 @@
 // Validasi + impor dataset Al-Qur'an. Dijalankan LOKAL oleh pengembang (bukan di browser).
 //
 //   npm run quran:validate   -> validasi saja, tanpa jaringan
-//   npm run quran:import     -> validasi, lalu unggah ke Supabase (butuh SUPABASE_SERVICE_ROLE_KEY di .env.local)
+//   npm run quran:import     -> validasi, lalu unggah ke Supabase (butuh SUPABASE_SERVICE_ROLE_KEY di .env)
 //
 // Terjemahan hanya diproses bila diberi --accept-translation-terms (keputusan lisensi eksplisit):
 //   --translation-format tanzil     (berkas id.indonesian.txt; Tanzil: hanya NON-KOMERSIAL)

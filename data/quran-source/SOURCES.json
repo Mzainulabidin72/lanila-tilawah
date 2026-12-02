@@ -1,5 +1,5 @@
 {
-  "_note": "Catatan sumber. Isi kolom null setelah mengunduh. Status memakai label: VERIFIED, DOWNLOADED, VALIDATED, IMPORTED, MANUAL REVIEW REQUIRED, PERMISSION REQUIRED, BLOCKED.",
+  "_note": "Status diperbarui 2026-12-02 berdasarkan file lokal dan run yang benar-benar dilakukan. Tanggal/versi yang tidak diketahui tetap null.",
   "arabic_text": {
     "provider": "Tanzil Project",
     "download_page": "http://tanzil.net/download/",
@@ -7,9 +7,9 @@
     "file": "original/quran-uthmani.txt",
     "version": null,
     "downloaded_at": null,
-    "sha256": null,
+    "sha256": "aa0bf9278a177a12e6d9bef621ce37a1d24fa35168b5ae9c13ebcbe01e3686cf",
     "license": "Creative Commons Attribution 3.0; salinan verbatim, mengubah teks TIDAK diizinkan; cantumkan sumber (Tanzil.net) dan tautan ke http://tanzil.net; sertakan pemberitahuan hak cipta pada berkas turunan",
-    "status": { "source_and_license": "VERIFIED (teks lisensi dibaca dari salinan sekunder; konfirmasi pada header berkas hasil unduhan)", "download": "BLOCKED (tidak ada akses internet di lingkungan penyusun; unduh manual)", "validation": "NOT RUN", "import": "NOT RUN", "manual_review": "MANUAL REVIEW REQUIRED" }
+    "status": { "source_and_license": "MANUAL REVIEW REQUIRED (provenance tercatat sebagai Tanzil; bukti lisensi masih sekunder dan situs resmi tidak dapat dijangkau untuk verifikasi ulang)", "download": "DOWNLOADED (file lokal ada; tanggal dan versi tidak diketahui)", "validation": "VALIDATED (114 surah, 6236 ayat, 0 error; 1 peringatan basmalah)", "import": "BLOCKED (baris Arab terunggah; metadata dataset belum tervalidasi karena migration 03B belum diterapkan)", "manual_review": "MANUAL REVIEW REQUIRED" }
   },
   "metadata": {
     "provider": "Tanzil Project (Quran Metadata)",
@@ -18,8 +18,8 @@
     "file": "original/quran-data.xml",
     "version": "1.0 (menurut halaman dokumentasi)",
     "downloaded_at": null,
-    "sha256": null,
-    "status": { "download": "BLOCKED (server menolak akses otomatis; unduh lewat browser)", "validation": "NOT RUN" }
+    "sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a",
+    "status": { "download": "DOWNLOADED (file lokal ada; tanggal unduh tidak diketahui)", "validation": "VALIDATED (struktur surah, juz, halaman lolos)" }
   },
   "translation_recommended": {
     "provider": "Kementerian Agama RI (terjemahan), diterbitkan melalui QuranEnc.com",
@@ -29,7 +29,7 @@
     "version": null,
     "downloaded_at": null,
     "license_terms": "7 syarat re-publish (lihat docs/QURAN_DATA.md); tidak ada klausul non-komersial pada syarat yang dibaca; penggunaan komersial TIDAK dinyatakan eksplisit",
-    "status": { "terms": "VERIFIED (dibaca di halaman sumber)", "commercial_use": "MANUAL REVIEW REQUIRED (konfirmasi tertulis ke QuranEnc dan LPMQ Kemenag)", "download": "BLOCKED (tidak ada internet di lingkungan penyusun; jalankan npm run quran:fetch-translation)", "import": "NOT RUN" }
+    "status": { "terms": "TERCATAT (syarat republish tersedia di docs/QURAN_DATA.md)", "commercial_use": "MANUAL REVIEW REQUIRED (konfirmasi tertulis ke QuranEnc dan LPMQ Kemenag)", "download": "BLOCKED (belum ada file; jangan unduh sampai izin penggunaan produk jelas)", "import": "NOT RUN" }
   },
   "translation_alternative": {
     "provider": "Tanzil id.indonesian (Indonesian Ministry of Religious Affairs)",

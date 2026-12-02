@@ -1,6 +1,6 @@
 # Data Al-Qur'an: riset sumber, lisensi, validasi, impor
 
-Terakhir diperbarui: 23 November 2026. Ini bukan nasihat hukum.
+Terakhir diperbarui: 2 Desember 2026. Ini bukan nasihat hukum.
 
 Legenda bukti: **[V]** = dibaca langsung di halaman sumber · **[S]** = dari salinan sekunder (mis. repositori yang mengutip berkas lisensi) · **[A]** = asumsi / tidak diketahui.
 Label status: VERIFIED · DOWNLOADED · VALIDATED · IMPORTED · MANUAL REVIEW REQUIRED · PERMISSION REQUIRED · BLOCKED.
@@ -9,15 +9,17 @@ Label status: VERIFIED · DOWNLOADED · VALIDATED · IMPORTED · MANUAL REVIEW R
 
 | Item | Status |
 | --- | --- |
-| Sumber teks Arab dipilih (Tanzil, Uthmani) dan lisensinya dibaca | **VERIFIED** (teks lisensi **[S]**; konfirmasi di header berkas unduhan) |
-| Sumber terjemahan Indonesia dipilih dan syaratnya dibaca | **VERIFIED** (syarat), penggunaan komersial **MANUAL REVIEW REQUIRED** |
+| Teks Arab Tanzil Uthmani dan metadata lokal | **DOWNLOADED**; checksum cocok dengan manifes; format lolos validator |
+| Verifikasi ulang sumber/lisensi Tanzil dari situs resmi | **BLOCKED** di lingkungan ini (DNS tidak dapat menemukan `tanzil.net`); bukti lisensi yang tersedia masih **[S]** |
+| Sumber terjemahan Indonesia QuranEnc | Syarat tercatat; penggunaan komersial **MANUAL REVIEW REQUIRED**; belum ada berkas |
 | Terjemahan Tanzil `id.indonesian` | **PERMISSION REQUIRED** untuk penggunaan komersial |
-| Unduh berkas teks Arab + metadata | **BLOCKED**: lingkungan penyusun tanpa internet; server Tanzil menolak akses otomatis ke berkas metadata. Unduh manual (bagian 5) |
-| Unduh terjemahan | **BLOCKED** di lingkungan penyusun; skrip resmi siap: `npm run quran:fetch-translation` |
-| Validasi data sebenarnya | **NOT RUN** (belum ada berkas). Validator diuji dengan data sintetis: 23/23 lulus |
-| Impor ke database | **NOT RUN** |
+| Berkas Arab + metadata | **DOWNLOADED** di worktree: `quran-uthmani.txt`, `quran-uthmani-pure.txt`, `quran-data.xml` |
+| Berkas terjemahan QuranEnc | **BLOCKED**: 114 berkas JSON belum ada; jangan unduh/impor sebelum izin penggunaan yang sesuai dikonfirmasi tertulis |
+| Validasi data sebenarnya | **VALIDATED**: 114 surah, 6.236 ayat, 30 juz, 604 halaman; 0 error; 1 peringatan basmalah untuk 95:1 dan 97:1 |
+| Impor ke database | **PARTIAL / BLOCKED**: 114 surah, 6.236 ayat, 30 juz sudah terunggah dan jumlahnya diverifikasi; `quran_dataset_info.validated=false` karena migration 03B belum diterapkan |
+| Terjemahan di database | **NOT IMPORTED** (0 baris) |
 | Verifikasi manual terhadap Mushaf cetak | **MANUAL REVIEW REQUIRED** |
-| Uji pembaca setelah impor | **NOT RUN** |
+| Uji pembaca dan navigasi setelah impor | **NOT RUN**; reader tetap menampilkan empty state karena dataset belum ditandai valid |
 
 Tabel acuan jumlah ayat per surah (`scripts/quran/expected-counts.json`) **dicocokkan 114/114 dan total 6.236** dengan indeks surah QuranEnc **[V]**.
 
@@ -31,7 +33,7 @@ Tabel acuan jumlah ayat per surah (`scripts/quran/expected-counts.json`) **dicoc
 | Riwayat | Mengacu pada Mushaf Madinah (Hafs) **[V]**, dinyatakan "diperiksa manual terhadap Mushaf Madinah" **[V]** | **[A]** | **[A]** |
 | Metadata | Surah, juz, hizb, manzil, ruku, halaman Madinah, sajda (`quran-data.xml`, ver 1.0) **[V]** | Ada (juz/halaman) **[A]** | Ada **[A]** |
 | Lisensi | CC BY 3.0; salinan verbatim, **mengubah dilarang** **[S]** | Teks boleh dipakai/disimpan/ditampilkan; **harus persis**; sebut sumber **[V]** | Terms of Service developer; **bukan** dataset yang boleh disalin **[V]** |
-| Penggunaan komersial | Tidak ada klausul non-komersial pada teks lisensi yang dikutip; "dapat dipakai di situs/aplikasi apa pun" dengan atribusi **[S]**. Simpulan: diizinkan, tetap konfirmasi di header berkas | Tidak ada pembatasan pada teks Qur'an **[V]** (terjemahan/qari beda) | Boleh berbayar/langganan/iklan tanpa lisensi komersial terpisah, dengan syarat; **redistribusi data butuh lisensi komersial tertulis** **[V]** |
+| Penggunaan komersial | Tidak ada klausul non-komersial pada teks lisensi yang dikutip; "dapat dipakai di situs/aplikasi apa pun" dengan atribusi **[S]**. Simpulan sementara: diizinkan; tetap konfirmasi di halaman resmi dan syarat unduhan | Tidak ada pembatasan pada teks Qur'an **[V]** (terjemahan/qari beda) | Boleh berbayar/langganan/iklan tanpa lisensi komersial terpisah, dengan syarat; **redistribusi data butuh lisensi komersial tertulis** **[V]** |
 | Atribusi | Sebut Tanzil.net + tautan ke http://tanzil.net + pemberitahuan hak cipta **[S]** | Cantumkan sumber **[V]** | Sesuai ToS **[V]** |
 | Format unduhan | txt, txt-2 (dengan nomor ayat), xml, sql **[S]** | REST API tanpa kunci **[V]** | API + kredensial dari Developer Console **[V]** |
 | Cocok dengan pipeline impor ke DB sendiri | **Ya** | Bergantung sumber asli (tidak dibaca) | **Tidak disarankan**: aturan penyimpanan/redistribusi belum dibaca penuh, butuh kredensial, larangan scraping **[V]** |
@@ -82,28 +84,52 @@ data/quran-source/
 data/quran-build/   laporan validasi (validation-report.json, cross-dataset-report.json)
 ```
 
-## 5. Langkah unduh, validasi, impor
+## 5. Unduh manual, validasi, dan impor
 
-Unduh manual (browser):
-1. Teks: http://tanzil.net/download/ → Quran type **Uthmani**, output **Text (with aya numbers)** (`txt-2`). Simpan `original/quran-uthmani.txt`. Catat pilihan opsi (pause marks, sajdah, rub-el-hizb; bawaan perpustakaan unduhan = aktif) di `SOURCES.json`.
-2. Metadata: http://tanzil.net/res/text/metadata/quran-data.xml → `original/quran-data.xml`.
-3. Terjemahan (hanya setelah keputusan lisensi): `npm run quran:fetch-translation` (API resmi QuranEnc; tidak menimpa berkas yang sudah ada).
+Simpan semua berkas asli di `data/quran-source/original/`. Jangan mengedit atau mengonversi teks setelah unduh. Bila situs Tanzil tidak dapat diakses dari mesin pengembang, buka URL berikut di browser pada komputer lokal, lalu salin/unduh berkas ke nama dan lokasi persis yang dicantumkan.
 
-Lalu:
+| Dataset/berkas yang diperlukan | URL resmi dan pilihan | Nama + lokasi persis | Format dan verifikasi |
+| --- | --- | --- | --- |
+| Teks Arab Uthmani | [Tanzil download](http://tanzil.net/download/): Quran type **Uthmani**, output **Text (with aya numbers)** / `txt-2` | `data/quran-source/original/quran-uthmani.txt` | UTF-8, satu baris `surah|ayah|teks` per ayat. Jangan pilih `quran-uthmani-pure.txt` untuk importer ini: varian itu tidak memuat nomor ayat. Catat pilihan pause marks, sajdah, dan rub-el-hizb aktual di `SOURCES.json`. Cocokkan SHA-256 setelah unduh dengan manifes yang dicatat; validator memeriksa nomor, urutan, teks Arab, dan jumlah. |
+| Metadata surah/juz/halaman | [Tanzil Quran Metadata XML](http://tanzil.net/res/text/metadata/quran-data.xml) | `data/quran-source/original/quran-data.xml` | XML UTF-8 Tanzil dengan elemen `<sura>`, `<juz>`, dan `<page>`. Cocokkan SHA-256 dan jalankan validator; validator menolak elemen/atribut yang tidak cocok. |
+| Terjemahan Indonesia Kemenag, hanya setelah izin sesuai produk dikonfirmasi | [Halaman terjemahan QuranEnc](https://quranenc.com/en/browse/indonesian_affairs). Endpoint API resmi yang dipakai fetcher: `https://quranenc.com/api/v1/translation/sura/indonesian_affairs/{nomor-surah}` | Simpan setiap respons JSON sebagai `data/quran-source/original/quranenc-indonesian_affairs/{nomor-surah}.json` (1.json hingga 114.json). | JSON per surah; entri memiliki `sura`, `aya`, `translation`, dan dapat memuat `footnotes`. Di browser, buka endpoint setiap surah dan simpan respons mentah sebagai nama numeriknya. Pastikan isinya JSON, bukan halaman HTML. `npm run quran:record`, lalu validator memeriksa 114 surah, kelengkapan, duplikat, ayat kosong, serta kecocokan setiap pasangan `surah:ayah`. Simpan catatan kaki apa adanya. |
+
+Lisensi/keputusan terjemahan:
+- QuranEnc mensyaratkan teks tidak diubah, atribusi penerbit/sumber dan versi, pemeliharaan informasi transkrip, pelaporan catatan, pembaruan versi, dan tidak menaruh iklan tidak pantas di dekatnya. Izin penggunaan komersial tidak dinyatakan eksplisit pada bukti yang tersedia. **Jangan unduh atau impor terjemahan sebelum konfirmasi tertulis mencakup model penggunaan produk.** Gunakan [templat permintaan izin](./PERMISSION_REQUEST_TEMPLATE.md).
+- Jangan gunakan `id.indonesian.txt` dari Tanzil untuk produk komersial tanpa izin tertulis; lisensinya non-komersial.
+- Importer menyimpan atribusi penerjemah/sumber dan catatan kaki, tetapi UI saat ini belum menampilkan catatan kaki. Selesaikan persyaratan tampilan catatan kaki sebelum mengimpor terjemahan.
+
+Setelah file asli siap:
+
+```powershell
+npm run quran:record
+npm run quran:validate
+# Hanya setelah izin terjemahan dikonfirmasi:
+npm run quran:validate -- --accept-translation-terms --translation-format quranenc --translation-version <versi-resmi>
 ```
-npm run quran:record      # SHA-256 semua berkas asli -> original/MANIFEST.json
-npm run quran:validate    # Arab + metadata saja
-npm run quran:validate -- --accept-translation-terms --translation-format quranenc --translation-version <versi>
-npm run quran:import -- --text-version <versi/tanggal> --text-date <YYYY-MM-DD>                          # hanya Arab
-npm run quran:import -- --text-version ... --accept-translation-terms --translation-format quranenc --translation-version <versi> --translation-date <YYYY-MM-DD>
+
+Jangan isi versi/tanggal yang tidak diketahui. Versi teks Arab saat ini tidak tercatat; `downloaded_at` tetap kosong sampai tanggal unduh sumber dapat dibuktikan. Laporan validator berada di `data/quran-build/validation-report.json`; pencocokan terjemahan (bila diizinkan) di `data/quran-build/cross-dataset-report.json`.
+
+### Database dan impor
+
+1. Pastikan migrasi dasar `supabase/migrations/20260101000000_init_profiles_preferences.sql` dan `20260102000000_quran_reader.sql` sudah diterapkan. Jalankan juga **`20260103000000_translation_provenance.sql` sebelum import**; Part 03B menulis kolom `text_downloaded_at` dan `translation_*` dari migrasi ini.
+2. Buat `.env` di root (diabaikan Git) dengan `SUPABASE_URL` (atau `VITE_SUPABASE_URL`) dan `SUPABASE_SERVICE_ROLE_KEY`. Pakai hanya service-role/secret key dari Project Settings → API Keys; jangan gunakan prefix `VITE_` untuk key rahasia, jangan commit, dan jangan salin ke Vercel. Script package memuat `.env` (bukan `.env.local`).
+3. Pada Node 20 yang belum menyediakan WebSocket global secara default, jalankan importer dengan flag:
+
+```powershell
+node --experimental-websocket --env-file=.env scripts/quran/import-quran.mjs --upload
 ```
-(`.env.local` berisi `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY`; jangan diawali `VITE_` dan jangan di-commit.) Jalankan migrasi `20260102…` dan `20260103…` lebih dulu.
+
+   Pada runtime Node dengan WebSocket global yang didukung, `npm run quran:import` menjalankan pipeline yang sama. Tambahkan `--text-version` dan `--text-date` hanya jika metadata versi/tanggal benar-benar diketahui. Untuk impor Arab saja, jangan sertakan opsi terjemahan.
+4. Importer memeriksa jumlah tabel setelah upsert dan hanya menandai `quran_dataset_info.validated=true` setelah semua pemeriksaan sukses. Setelah itu verifikasi 114/6.236/30, buka `/quran`, uji pembukaan surah dan tautan Juz, serta lakukan pemeriksaan manual mushaf di bagian 7. Jangan menganggap baris yang sudah terunggah berarti reader siap bila status dataset masih false.
+
+**Status run 2 Desember 2026:** import Arab mengunggah baris dan hitungan database lolos, tetapi langkah akhir gagal karena kolom `text_downloaded_at` belum ada. Terapkan migrasi 03B lalu jalankan ulang importer. Status database sengaja tetap `validated=false`; pembaca tidak akan menampilkan ayat hingga itu berhasil.
 
 ## 6. Yang diperiksa validator
 
 114 surah dan urutannya; 6.236 ayat; jumlah ayat per surah **tiga arah** (teks, metadata Tanzil, tabel acuan); penomoran berurutan tanpa celah; duplikat; teks kosong; huruf Latin pada teks Arab; pola basmalah pada ayat 1 (dicatat, bukan error); 30 juz dan 604 halaman (referensi ada, urutan naik, mulai 1:1); kelengkapan dan kecocokan terjemahan per `surah:ayat` (bukan kemiripan teks atau posisi). `cross-dataset-report.json` mendaftar setiap ayat yang hilang/berlebih/duplikat/kosong.
 
-`node scripts/quran/selftest.mjs` menguji validator dengan data sintetis (bukan Al-Qur'an): 23 pengujian.
+`node scripts/quran/selftest.mjs` menguji validator dengan data sintetis (bukan Al-Qur'an): 27 pengujian.
 
 ## 7. Verifikasi manual (wajib, belum dilakukan)
 
@@ -115,7 +141,8 @@ Lulus validasi otomatis bukan bukti teks benar. Setelah impor, bandingkan dengan
 
 ## 8. Keterbatasan
 
-- Format `quran-uthmani.txt` (txt-2) dan `quran-data.xml` belum dilihat langsung; parser gagal keras bila beda. Struktur respons QuranEnc: pembungkus (`result`?) belum dilihat; parser menerima beberapa bentuk dan gagal keras bila tidak cocok.
-- Teks lisensi Tanzil dibaca dari salinan sekunder; halaman unduhan Tanzil sendiri tidak diakses otomatis.
+- Teks Arab dan XML lokal lolos parser/validator, tetapi akses DNS dari lingkungan ini tidak dapat membuka Tanzil untuk verifikasi ulang sumber/lisensi secara langsung. Bukti lisensi Tanzil di dokumen ini masih berasal dari sumber sekunder.
+- Berkas teks `txt-2` lokal tidak memuat header lisensi; verifikasi lisensi harus dilakukan pada situs/ketentuan resmi, bukan dengan mengandalkan header berkas tersebut.
+- Struktur API QuranEnc diimplementasikan untuk beberapa pembungkus respons; dataset terjemahan belum diunduh/diuji karena izin belum jelas.
 - Arti surah bahasa Indonesia (`meaning_indonesian`) kosong; metadata Tanzil hanya punya arti Inggris.
 - Catatan kaki terjemahan disimpan tetapi belum ditampilkan di UI.
