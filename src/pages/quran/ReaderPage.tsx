@@ -209,6 +209,12 @@ export function ReaderPage() {
         </div>
       )}
 
+      {!status.info.translation_language && (
+        <div role="status" className="rounded-xl border border-line bg-surface px-4 py-3 type-caption text-muted-strong">
+          Terjemahan Indonesia belum tersedia. Teks Arab tetap dapat dibaca; ayat tidak ditambah atau diganti dengan terjemahan buatan.
+        </div>
+      )}
+
       {showBismillah && (
         <p lang="ar" dir="rtl" className="quran-text py-2 text-center text-ink" style={{ fontSize: `${arabicRem}rem` }}>
           {bismQ.data}
@@ -222,6 +228,7 @@ export function ReaderPage() {
             verse={v}
             bookmarked={bookmarks.keys.has(`${id}:${v.ayah_number}`)}
             showTranslation={prefs.showTranslation}
+            translationAvailable={!!status.info.translation_language}
             arabicRem={arabicRem}
             translationRem={translationRem}
             onToggleBookmark={onToggle}

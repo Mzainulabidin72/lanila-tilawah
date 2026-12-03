@@ -8,6 +8,7 @@ interface Props {
   verse: QuranVerse
   bookmarked: boolean
   showTranslation: boolean
+  translationAvailable: boolean
   arabicRem: number
   translationRem: number
   onToggleBookmark: (ayah: number) => void
@@ -18,7 +19,7 @@ interface Props {
  * Teks Arab dirender apa adanya dalam <p lang="ar" dir="rtl">. Nomor ayat berada di elemen terpisah
  * (bukan disisipkan ke teks Arab) agar tidak mengganggu urutan bidi/shaping. Tidak ada CSS transform.
  */
-export const VerseCard = memo(function VerseCard({ verse, bookmarked, showTranslation, arabicRem, translationRem, onToggleBookmark, onOpenActions }: Props) {
+export const VerseCard = memo(function VerseCard({ verse, bookmarked, showTranslation, translationAvailable, arabicRem, translationRem, onToggleBookmark, onOpenActions }: Props) {
   const n = verse.ayah_number
   return (
     <article
@@ -50,8 +51,20 @@ export const VerseCard = memo(function VerseCard({ verse, bookmarked, showTransl
       </p>
 
       {showTranslation && verse.translation && (
-        <p lang="id" className="mt-4 leading-relaxed text-muted-strong" style={{ fontSize: `${translationRem}rem` }}>
-          {verse.translation}
+        <div className="mt-4">
+          <p lang="id" className="leading-relaxed text-muted-strong" style={{ fontSize: `${translationRem}rem` }}>
+            {verse.translation}
+          </p>
+          {verse.footnotes && (
+            <p lang="id" dir="ltr" className="mt-2 text-xs leading-relaxed text-muted-strong">
+              Catatan: {verse.footnotes}
+            </p>
+          )}
+        </div>
+      )}
+      {showTranslation && translationAvailable && !verse.translation && (
+        <p lang="id" dir="ltr" className="mt-4 rounded-xl bg-surface-alt px-3 py-2 type-caption text-muted-strong">
+          Terjemahan Indonesia untuk ayat ini belum tersedia.
         </p>
       )}
     </article>

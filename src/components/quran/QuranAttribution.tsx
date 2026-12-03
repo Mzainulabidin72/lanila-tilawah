@@ -16,6 +16,15 @@ export function QuranAttribution({ info, placeholder }: { info: DatasetInfo; pla
         <p>
           Terjemahan: {info.translation_attribution ?? info.translation_translator}
           {info.translation_version ? `, versi ${info.translation_version}` : ''}. {info.translation_license}
+          {info.translation_source_url && (
+            <>
+              {' '}
+              <a href={info.translation_source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline">
+                Sumber resmi
+              </a>
+              .
+            </>
+          )}
         </p>
       )}
     </footer>

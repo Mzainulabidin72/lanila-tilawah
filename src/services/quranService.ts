@@ -93,15 +93,16 @@ export const quranService = {
     return cached(`verses:${surahId}`, async () => {
       const { data, error } = await supabase
         .from('quran_ayahs')
-        .select('id, ayah_number, arabic_text, juz_number, page_number, quran_translations(translation_text, language_code)')
+        .select('id, ayah_number, arabic_text, juz_number, page_number, quran_translations(translation_text, language_code, footnotes)')
         .eq('surah_id', surahId)
         .eq('quran_translations.language_code', 'id')
         .order('ayah_number')
       if (error) throw toAppError(error)
-      type Row = Omit<QuranVerse, 'translation'> & { quran_translations: Array<{ translation_text: string }> | null }
+      type Row = Omit<QuranVerse, 'translation' | 'footnotes'> & { quran_translations: Array<{ translation_text: string; footnotes: string | null }> | null }
       const verses = ((data ?? []) as unknown as Row[]).map<QuranVerse>(({ quran_translations, ...v }) => ({
         ...v,
         translation: quran_translations?.[0]?.translation_text ?? null,
+        footnotes: quran_translations?.[0]?.footnotes ?? null,
       }))
       // Jangan pernah menampilkan surah yang tidak lengkap atau penomorannya berlubang.
       if (verses.length !== surah.total_ayah || verses.some((v, i) => v.ayah_number !== i + 1)) throw incomplete(`surah ${surah.name_latin}`)

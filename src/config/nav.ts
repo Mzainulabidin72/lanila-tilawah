@@ -13,6 +13,7 @@ export interface NavItem {
   path: string
   label: string
   icon: LucideIcon
+  description?: string
 }
 
 /** Navigasi utama (sidebar desktop/tablet). */
@@ -24,6 +25,9 @@ export const MAIN_NAV: readonly NavItem[] = [
   { path: '/hafalan', label: 'Hafalan', icon: Brain },
   { path: '/progres', label: 'Progres', icon: TrendingUp },
 ]
+
+/** Backward-compatible export used by legacy layout components. */
+export const NAV_ITEMS: readonly NavItem[] = MAIN_NAV
 
 /** Bottom navigation mobile: 5 tujuan terpenting. Hafalan diakses lewat Belajar, Beranda, dan menu profil. */
 export const BOTTOM_NAV: readonly NavItem[] = MAIN_NAV.filter((n) => n.path !== '/hafalan')

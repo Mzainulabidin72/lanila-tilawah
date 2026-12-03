@@ -9,7 +9,7 @@ export function PlaceholderPage({ item }: { item: NavItem }) {
       <EmptyState
         icon={item.icon ?? Hammer}
         title={`${item.label} segera hadir`}
-        description={`${item.description} Fitur ini dikerjakan di fase pengembangan berikutnya.`}
+        description={`${item.description ?? 'Fitur ini belum tersedia.'} Fitur ini dikerjakan di fase pengembangan berikutnya.`}
       />
     </Card>
   )

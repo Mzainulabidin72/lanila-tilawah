@@ -1,6 +1,6 @@
 # Data Al-Qur'an: riset sumber, lisensi, validasi, impor
 
-Terakhir diperbarui: 2 Desember 2026. Ini bukan nasihat hukum.
+Terakhir diperbarui: 3 Desember 2026. Ini bukan nasihat hukum.
 
 Legenda bukti: **[V]** = dibaca langsung di halaman sumber · **[S]** = dari salinan sekunder (mis. repositori yang mengutip berkas lisensi) · **[A]** = asumsi / tidak diketahui.
 Label status: VERIFIED · DOWNLOADED · VALIDATED · IMPORTED · MANUAL REVIEW REQUIRED · PERMISSION REQUIRED · BLOCKED.
@@ -11,13 +11,13 @@ Label status: VERIFIED · DOWNLOADED · VALIDATED · IMPORTED · MANUAL REVIEW R
 | --- | --- |
 | Teks Arab Tanzil Uthmani dan metadata lokal | **DOWNLOADED**; checksum cocok dengan manifes; format lolos validator |
 | Verifikasi ulang sumber/lisensi Tanzil dari situs resmi | **BLOCKED** di lingkungan ini (DNS tidak dapat menemukan `tanzil.net`); bukti lisensi yang tersedia masih **[S]** |
-| Sumber terjemahan Indonesia QuranEnc | Syarat tercatat; penggunaan komersial **MANUAL REVIEW REQUIRED**; belum ada berkas |
+| Sumber terjemahan Indonesia QuranEnc | Halaman dan API resmi terverifikasi; publikasi aplikasi komersial masih **PERMISSION REQUIRED**; belum ada berkas asli lokal |
 | Terjemahan Tanzil `id.indonesian` | **PERMISSION REQUIRED** untuk penggunaan komersial |
 | Berkas Arab + metadata | **DOWNLOADED** di worktree: `quran-uthmani.txt`, `quran-uthmani-pure.txt`, `quran-data.xml` |
 | Berkas terjemahan QuranEnc | **BLOCKED**: 114 berkas JSON belum ada; jangan unduh/impor sebelum izin penggunaan yang sesuai dikonfirmasi tertulis |
 | Validasi data sebenarnya | **VALIDATED**: 114 surah, 6.236 ayat, 30 juz, 604 halaman; 0 error; 1 peringatan basmalah untuk 95:1 dan 97:1 |
 | Impor ke database | **PARTIAL / BLOCKED**: 114 surah, 6.236 ayat, 30 juz sudah terunggah dan jumlahnya diverifikasi; `quran_dataset_info.validated=false` karena migration 03B belum diterapkan |
-| Terjemahan di database | **NOT IMPORTED** (0 baris) |
+| Terjemahan di database | **NOT IMPORTED** (0 baris); UI menampilkan status "terjemahan belum tersedia" |
 | Verifikasi manual terhadap Mushaf cetak | **MANUAL REVIEW REQUIRED** |
 | Uji pembaca dan navigasi setelah impor | **NOT RUN**; reader tetap menampilkan empty state karena dataset belum ditandai valid |
 
@@ -145,4 +145,24 @@ Lulus validasi otomatis bukan bukti teks benar. Setelah impor, bandingkan dengan
 - Berkas teks `txt-2` lokal tidak memuat header lisensi; verifikasi lisensi harus dilakukan pada situs/ketentuan resmi, bukan dengan mengandalkan header berkas tersebut.
 - Struktur API QuranEnc diimplementasikan untuk beberapa pembungkus respons; dataset terjemahan belum diunduh/diuji karena izin belum jelas.
 - Arti surah bahasa Indonesia (`meaning_indonesian`) kosong; metadata Tanzil hanya punya arti Inggris.
-- Catatan kaki terjemahan disimpan tetapi belum ditampilkan di UI.
+- Catatan kaki terjemahan disimpan tetapi belum ditampilkan oleh build lama.
+
+## 9. Status Part 03C (3 Desember 2026)
+
+Kandidat terjemahan utama yang diaudit adalah **QuranEnc Indonesian Affairs**, yaitu terjemahan Kementerian Agama RI yang dipublikasikan melalui QuranEnc.com.
+
+- Halaman sumber resmi: https://quranenc.com/en/browse/indonesian_affairs
+- Endpoint API yang terdokumentasi: https://quranenc.com/api/v1/translation/sura/indonesian_affairs/{surah}
+- API surah 1 berhasil diperiksa dan mengembalikan 7 entri dengan pasangan `sura` dan `aya`.
+- QuranEnc menyediakan syarat re-publish yang mewajibkan teks tidak diubah, atribusi penerbit/sumber dan versi, pemeliharaan informasi transkrip, pembaruan versi, dan larangan iklan tidak pantas di dekat terjemahan.
+- Bukti yang tersedia tidak menyatakan izin eksplisit untuk redistribusi komersial dalam aplikasi berbayar atau beriklan.
+
+**Status: PERMISSION REQUIRED / BLOCKED untuk impor komersial.** Berkas `quranenc-indonesian_affairs/1.json` hingga `114.json` tidak diunduh atau disimpan sebagai data produksi, dan tidak ada baris terjemahan buatan atau palsu yang ditambahkan.
+
+UI kini:
+
+- Melanjutkan menampilkan teks Arab bila terjemahan belum tersedia.
+- Menampilkan satu indikator global bahwa terjemahan Indonesia belum tersedia.
+- Menampilkan indikator per ayat jika dataset aktif tetapi satu ayat tidak memiliki terjemahan.
+- Menyediakan kontrol tampil/sembunyi dan ukuran terjemahan pada pengaturan pembaca.
+- Menyiapkan tampilan catatan kaki dan tautan sumber atribusi untuk impor berikutnya.
